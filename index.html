@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسوعة التخدير - الاختبارات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *{
+            text-decoration: none;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        /* أنماط أساسية */
+        :root {
+            /* Base typography scale: change --base-font-size to adjust whole UI */
+            --base-font-size: 16px; /* sensible default for desktop */
+            --primary-color: #6a1b9a;
+            --secondary-color: #9c27b0;
+            --text-color: #2d3748;
+            --light-color: #f8fafc;
+            --bg-color: #ffffff;
+            --card-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        /* Set base font-size on the root so rem and clamp values scale predictably */
+        html {
+            font-size: var(--base-font-size);
+            -webkit-text-size-adjust: 100%; /* prevent iOS from auto-scaling text */
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #9c27b0;
+            --secondary-color: #ba68c8;
+            --text-color: #f7fafc;
+            --bg-color: #1a202c;
+            --card-bg: #2d3748;
+            --border-color: #4a5568;
+            --light-color: #2d3748;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            line-height: 1.6;
+            font-family: 'Tajawal', sans-serif;
+            /* Use rem-based sizing so components (using clamp/rem) are consistent */
+            font-size: 1rem; /* equals --base-font-size (16px by default) */
+            min-height: 100vh;
+        }
+
+        /* أنماط شريط التنقل */
+        .navbar {
+            background-color: var(--bg-color);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: clamp(1.2rem, 4vw, 1.7rem);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo i {
+            margin-left: 0.5rem;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            color: var(--primary-color);
+        }
+
+        .logo-text {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 4px 10px rgba(106, 27, 154, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(to right, #7b1fa2, #8e24aa);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(106, 27, 154, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.8rem;
+            transition: var(--transition);
+            padding: 0.5rem;
+        }
+
+        .hamburger:hover {
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        /* قائمة الجوال */
+        .mobile-menu {
+            display: none;
+            background-color: var(--card-bg);
+            padding: 1.5rem 1rem;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.3s ease-out;
+            width: 100%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .mobile-buttons .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            padding: 2rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* أنماط الاختبار */
+        .quiz-container {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary-color);
+            width: 100%;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .question-number {
+            font-size: clamp(1.1rem, 3vw, 1.2rem);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .quiz-timer {
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .quiz-progress {
+            background-color: var(--light-color);
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .question-container {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .question-text {
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            line-height: 1.5;
+            text-align: left;
+            direction: ltr;
+            flex: 1;
+        }
+
+        .help-icon {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .help-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .explanation {
+            background-color: var(--light-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-right: 4px solid var(--primary-color);
+            display: none;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            line-height: 1.6;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page-reference {
+            display: block;
+            margin-top: 0.5rem;
+            font-style: italic;
+            color: var(--secondary-color);
+            font-weight: 500;
+            text-align: left;
+            direction: ltr;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option {
+            background-color: var(--light-color);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            text-align: left;
+            direction: ltr;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            line-height: 1.4;
+        }
+
+        .option:hover {
+            background-color: var(--border-color);
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(106, 27, 154, 0.1);
+        }
+
+        .option.correct {
+            border-color: #4caf50;
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: #f44336;
+            background-color: rgba(244, 67, 54, 0.1);
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .quiz-actions .btn {
+            flex: 1;
+            min-width: 140px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            padding: 0.8rem 1rem;
+        }
+
+        .result-container {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .result-score {
+            font-size: clamp(2rem, 8vw, 3rem);
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        .result-message {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .result-actions .btn {
+            min-width: 160px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            padding: 0.8rem 1.5rem;
+        }
+
+        .detailed-results {
+            margin-top: 2rem;
+            text-align: right;
+        }
+
+        .detailed-results h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+        }
+
+        .question-review {
+            background-color: var(--light-color);
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-right: 4px solid var(--border-color);
+        }
+
+        .question-review.correct {
+            border-right-color: #4caf50;
+        }
+
+        .question-review.incorrect {
+            border-right-color: #f44336;
+        }
+
+        .review-question {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            text-align: left;
+            direction: ltr;
+            line-height: 1.5;
+        }
+
+        .review-answer {
+            margin: 0.5rem 0;
+            padding: 0.8rem;
+            border-radius: 6px;
+            text-align: right;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            line-height: 1.4;
+        }
+
+        .user-answer {
+            background-color: rgba(59, 130, 246, 0.1);
+            border-right: 3px solid #3b82f6;
+        }
+
+        .correct-answer {
+            background-color: rgba(34, 197, 94, 0.1);
+            border-right: 3px solid #22c55e;
+        }
+
+        .answer-status {
+            display: inline-block;
+            margin-right: 0.5rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .answer-status.correct {
+            color: #22c55e;
+        }
+
+        .answer-status.incorrect {
+            color: #ef4444;
+        }
+
+        .test-history {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+            width: 100%;
+        }
+
+        .test-history h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-date {
+            color: var(--text-color);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .history-score {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .download-btn .btn {
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            padding: 0.8rem 1.5rem;
+        }
+
+        /* زر تبديل الوضع الداكن/الفاتح */
+        .theme-switcher {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        #themeToggle {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        #themeToggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* أنماط متجاوبة */
+        /* هواتف صغيرة - أقل من 576px */
+        @media (max-width: 575.98px) {
+            .navbar-container {
+                padding: 0.7rem 0.8rem;
+            }
+            
+            .logo {
+                font-size: 1.1rem;
+            }
+            
+            .logo i {
+                font-size: 1.3rem;
+                margin-left: 0.3rem;
+            }
+            
+            .btn {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            
+            .main-content {
+                padding: 1.5rem 0.8rem;
+            }
+            
+            .hero {
+                padding: 1.5rem 0;
+            }
+            
+            .quiz-container {
+                padding: 1rem;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
+            
+            .help-icon {
+                align-self: flex-end;
+            }
+            
+            .quiz-actions {
+                flex-direction: column;
+            }
+            
+            .quiz-actions .btn {
+                width: 100%;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+            }
+            
+            .result-actions .btn {
+                width: 100%;
+            }
+            
+            .history-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* هواتف متوسطة - 576px إلى 767px */
+        @media (min-width: 576px) and (max-width: 767.98px) {
+            .navbar-container {
+                padding: 0.7rem 1rem;
+            }
+            
+            .main-content {
+                padding: 1.5rem 1rem;
+            }
+            
+            .quiz-container {
+                padding: 1.2rem;
+            }
+        }
+
+        /* أجهزة لوحية - 768px إلى 991px */
+        @media (min-width: 768px) and (max-width: 991.98px) {
+            .navbar-container {
+                padding: 0.8rem 1.5rem;
+            }
+            
+            .main-content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .quiz-container {
+                padding: 1.5rem;
+            }
+        }
+
+        /* لابتوب - 992px إلى 1199px */
+        @media (min-width: 992px) and (max-width: 1199.98px) {
+            .navbar-container {
+                padding: 0.8rem 2rem;
+            }
+            
+            .main-content {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* شاشات كبيرة - 1200px فما فوق */
+        @media (min-width: 1200px) {
+            .navbar-container {
+                padding: 0.8rem 2rem;
+            }
+            
+            .main-content {
+                padding: 3rem 2rem;
+            }
+        }
+
+        /* إخفاء قائمة الجوال في الشاشات الكبيرة */
+        @media (min-width: 993px) {
+            .mobile-menu {
+                display: none !important;
+            }
+            
+            .hamburger {
+                display: none !important;
+            }
+        }
+
+        /* إظهار قائمة الجوال في الشاشات الصغيرة */
+        @media (max-width: 992px) {
+            .nav-buttons {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+
+        /* تحسينات للشاشات الصغيرة جدًا */
+        @media (max-width: 360px) {
+            .logo-text {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.8rem;
+            }
+            
+            .question-text {
+                font-size: 1rem;
+            }
+            
+            .option {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* منع التكبير التلقائي على iOS */
+        @supports (-webkit-touch-callout: none) {
+            input, select, textarea {
+                font-size: 16px;
+            }
+        }
+
+        /* تحسين الأداء على الأجهزة المحمولة */
+        @media (hover: none) {
+            .option:hover {
+                transform: none;
+                background-color: var(--light-color);
+            }
+            
+            .btn:hover {
+                transform: none;
+            }
+            
+            .help-icon:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo">
+                <i class="fas fa-book-medical"></i>
+                <span class="logo-text">موسوعة التخدير</span>
+            </a>
+            
+            <div class="nav-buttons">
+                <a href="https://t.me/Anesthesia_Mohd" target="_blank" class="btn btn-primary">
+                    <i class="fas fa-paper-plane" style="margin-left: 8px;"></i>
+                    تواصل معنا
+                </a>
+            </div>
+            
+            <button class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <div class="mobile-buttons">
+                <a href="https://t.me/Anesthesia_Mohd" target="_blank" class="btn btn-primary">
+                    <i class="fas fa-paper-plane" style="margin-left: 8px;"></i>
+                    تواصل معنا
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero">
+            <h1>اختبارات العناية المركزة الوزارية</h1>
+            <p>اختبر معرفتك في مادة العناية المركزة من خلال مجموعة شاملة من الأسئلة الوزارية مع إجابات نموذجية.</p>
+            <div class="download-btn">
+                <button id="downloadPdf" class="btn btn-outline">
+                    <i class="fas fa-download" style="margin-left: 8px;"></i>
+                    تحميل الأسئلة بصيغة PDF
+                </button>
+            </div>
+        </section>
+
+        <section class="quiz-container" id="quiz-section">
+            <!-- سيتم ملء هذا القسم ديناميكيًا بواسطة JavaScript -->
+        </section>
+
+        <section class="test-history" id="history-section">
+            <h3>سجل الاختبارات السابقة</h3>
+            <div id="history-list">
+                <!-- سيتم ملء هذا القسم ديناميكيًا بواسطة JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- زر تبديل الوضع الداكن/الفاتح -->
+    <div class="theme-switcher">
+        <button id="themeToggle" aria-label="تبديل الوضع الداكن">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun" style="display:none;"></i>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تبديل القائمة المتنقلة
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            
+            hamburger.addEventListener('click', function() {
+                mobileMenu.classList.toggle('active');
+                
+                const icon = hamburger.querySelector('i');
+                if (mobileMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // تبديل الوضع الداكن/الفاتح
+            const themeToggle = document.getElementById('themeToggle');
+            const moonIcon = themeToggle.querySelector('.fa-moon');
+            const sunIcon = themeToggle.querySelector('.fa-sun');
+            
+            // التحقق من التفضيل المحفوظ أو تفضيل النظام
+            const savedTheme = localStorage.getItem('theme') || 
+                             (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            
+            // تطبيق الوضع المحدد
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                moonIcon.style.display = 'none';
+                sunIcon.style.display = 'block';
+            }
+            
+            // حدث النقر على زر التبديل
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                
+                if (currentTheme === 'dark') {
+                    document.documentElement.removeAttribute('data-theme');
+                    localStorage.setItem('theme', 'light');
+                    moonIcon.style.display = 'block';
+                    sunIcon.style.display = 'none';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    moonIcon.style.display = 'none';
+                    sunIcon.style.display = 'block';
+                }
+            });
+
+            // بيانات الأسئلة مع الشروحات (محدثة)
+            const questions = [
+                {
+                    question: "The precautions during defibrillation",
+                    options: [
+                        "Remove any oxygen mask or nasal cannula",
+                        "Leave any bag-valve device connected to a tracheal tube",
+                        "Leave any bag-valve device connected to the laryngeal mask airway",
+                        "If the patient is connected to a ventilator, leave the ventilator tubing (breathing circuit) connected to the tracheal tube during defibrillation",
+                        "All the above"
+                    ],
+                    correctAnswer: 4,
+                    explanation: "للوقاية من خطر الحريق أثناء إزالة الرجفان، يجب إزالة قناع الأكسجين أو قنية الأنف ووضعها على بعد متر واحد على الأقل من صدر المريض. يمكن ترك جهاز الصمام الكيسي موصولاً بأنبوب القصبة الهوائية أو جهاز مجرى الهواء المساعد. إذا كان المريض موصولاً بجهاز التنفس الاصطناعي، يمكن ترك أنابيب الجهاز موصولة بأنبوب القصبة الهوائية.",
+                    pageReference: "الصفحة 19-20"
+                },
+                {
+                    question: "The recommended energy levels for monophasic in pediatric is",
+                    options: [
+                        "2 joules/kg",
+                        "4 joules/kg",
+                        "6 joules/kg",
+                        "8 joules/kg",
+                        "10 joules/kg"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "المستوى الموصى به للطاقة في الأجهزة أحادية الطور للأطفال هو 4 جول/كغم للصدمة الأولى وجميع الصدمات اللاحقة. هذا ينطبق على كل من أجهزة إزالة الرجفان أحادية وثنائية الطور في الأطفال.",
+                    pageReference: "الصفحة 27"
+                },
+                {
+                    question: "Which of the following is a type of defibrillator that can be found in many public places for emergency use?",
+                    options: [
+                        "Implantable cardioverter defibrillator (ICD)",
+                        "Wearable cardioverter defibrillator (WCD)",
+                        "Automated external defibrillator (AED)",
+                        "Transcutaneous pacemaker",
+                        "None of the above"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "جهاز إزالة الرجفان الخارجي التلقائي (AED) هو النوع الذي يمكن العثور عليه في العديد من الأماكن العامة للاستخدام في حالات الطوارئ. تم تصميم هذه الأجهزة لاستخدامها من قبل الأشخاص غير المدربين وتهدف إلى إنقاذ حياة الأشخاص الذين يعانون من توقف القلب المفاجئ.",
+                    pageReference: "الصفحة 4"
+                },
+                {
+                    question: "In which type of cardiac dysrhythmias is defibrillation typically used?",
+                    options: [
+                        "All types of dysrhythmias",
+                        "Ventricular fibrillation (VF) and pulseless ventricular tachycardia",
+                        "Atrial fibrillation (AF) and supraventricular tachycardia",
+                        "Bradycardia and heart block",
+                        "None of the above"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "يستخدم إزالة الرجفان عادةً في علاج الرجفان البطيني (VF) والتسرع البطيني عديم النبض. هذه هي نظم القلب القابلة للصدمة والتي تهدد الحياة. عندما يستخدم لعلاج الرجفان الأذيني أو الرفرفة الأذينية، يسمى عادةً تقويم نظم القلب.",
+                    pageReference: "الصفحة 2"
+                },
+                {
+                    question: "How do implantable cardioverter defibrillators (ICDs) differ from automated external defibrillators (AEDs)?",
+                    options: [
+                        "ICDs are placed on the body, while AEDs are surgically implanted",
+                        "ICDs can only be used by healthcare professionals, while AEDs can be used by anyone",
+                        "ICDs are used for long-term arrhythmia management, while AEDs are used for immediate emergency treatment",
+                        "ICDs are only used for ventricular fibrillation, while AEDs can be used for atrial fibrillation",
+                        "None of the above"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "يتم زرع أجهزة إزالة الرجفان القابلة للزرع (ICDs) جراحياً داخل الجسم وتستخدم للإدارة طويلة الأمد لاضطرابات النظم القلبية، بينما تُستخدم أجهزة إزالة الرجفان الخارجية التلقائية (AEDs) للعلاج الطارئ الفوري ويمكن استخدامها من قبل الأشخاص غير المدربين.",
+                    pageReference: "الصفحة 4"
+                },
+                {
+                    question: "Standard position of the defibrillator paddles is:",
+                    options: [
+                        "Anterior-posterior",
+                        "Apical-sternal",
+                        "Biaxillary",
+                        "Posterior-apical",
+                        "Axillary-apical"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "الوضع القياسي لمجسات جهاز إزالة الرجفان هو الوضع القمي-القصي. يوضع المجس القصي إلى يمين القص مباشرة تحت الترقوة، والمجس القمي يوضع في الخط الإبطي الأوسط بمستوى موضع المسرى V6 في تخطيط القلب.",
+                    pageReference: "الصفحة 20"
+                },
+                {
+                    question: "When defibrillation is NOT recommended?",
+                    options: [
+                        "If the patient has a pulse",
+                        "Asystole",
+                        "During ventricular tachycardia",
+                        "PEA",
+                        "All of the above"
+                    ],
+                    correctAnswer: 4,
+                    explanation: "لا يوصى باستخدام إزالة الرجفان إذا كان للمريض نبض، أو في حالة توقف القلب (Asystole)، أو أثناء النشاط الكهربائي اللانبضي (PEA). إزالة الرجفان تكون فعالة فقط في النظم القابلة للصدمة مثل الرجفان البطيني والتسرع البطيني عديم النبض.",
+                    pageReference: "الصفحة 13"
+                },
+                {
+                    question: "Where are manual external defibrillators primarily used?",
+                    options: [
+                        "Airports",
+                        "Hospitals and select ambulances",
+                        "Schools and universities",
+                        "Police stations",
+                        "All of the above"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "تستخدم أجهزة إزالة الرجفان اليدوية الخارجية بشكل أساسي في المستشفيات وبعض سيارات الإسعاف. تتطلب هذه الأجهزة مهارة من متخصصي الرعاية الصحية ويتم استخدامها مع جهاز تخطيط القلب، الذي قد يكون منفصلاً أو مدمجاً.",
+                    pageReference: "الصفحة 5"
+                },
+                {
+                    question: "How are the voltage and timing for the electrical shock determined in manual external defibrillators?",
+                    options: [
+                        "Automatically by the device",
+                        "By the person operating the device after assessing the heart rhythm",
+                        "By analyzing the ECG automatically and give shock",
+                        "By the patient's medical history",
+                        "None of the above"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "في أجهزة إزالة الرجفان اليدوية الخارجية، يتم تحديد الجهد الكهربائي وتوقيت الصدمة يدوياً من قبل الشخص الذي يشغل الجهاز بعد تقييم نظم القلب. هذا يتطلب مهارة ومعلومات من متخصصي الرعاية الصحية.",
+                    pageReference: "الصفحة 5"
+                },
+                {
+                    question: "How do Automated External Defibrillators (AEDs) differ from Manual Defibrillators?",
+                    options: [
+                        "AEDs require a healthcare professional",
+                        "AEDs are used mainly in hospitals",
+                        "AEDs have fixed voltages and are fully automatic",
+                        "AEDs require electrical source",
+                        "None of the above"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "تختلف أجهزة إزالة الرجفان الخارجية التلقائية (AEDs) عن الأجهزة اليدوية في أن لديها جهوداً ثابتة وهي أوتوماتيكية بالكامل أو شبه أوتوماتيكية. تم تصميم AEDs لاستخدامها من قبل الأشخاص غير المدربين في حالات الطوارئ.",
+                    pageReference: "الصفحة 7"
+                },
+                {
+                    question: "What is the main purpose of defibrillation?",
+                    options: [
+                        "Stop the heart from beating",
+                        "Restore a regular heartbeat",
+                        "Treat the underlying cause of arrhythmias",
+                        "Prevent the need for CPR",
+                        "None of the above"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "الهدف الرئيسي من إزالة الرجفان هو استعادة نظم القلب الطبيعي. يتم ذلك عن طريق إرسال صدمة كهربائية عبر القلب تتسبب في انقباض جميع خلايا القلب في وقت واحد، مما يوقف النبض غير الطبيعي ويسمح للقلب باستئناف النشاط الكهربائي الطبيعي.",
+                    pageReference: "الصفحة 3"
+                },
+                {
+                    question: "What are the two main categories of cardiac arrest rhythms in terms of defibrillation?",
+                    options: [
+                        "Bradycardia and tachycardia",
+                        "Atrial fibrillation and ventricular fibrillation",
+                        "Slow conduction and fast conduction",
+                        "Shockable rhythms and non-shockable rhythms",
+                        "Stable rhythms and unstable rhythms"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "الفئتان الرئيسيتان لنظم توقف القلب من ناحية إمكانية إزالة الرجفان هما النظم القابلة للصدمة وغير القابلة للصدمة. النظم القابلة للصدمة تشمل الرجفان البطيني والتسرع البطيني عديم النبض، بينما النظم غير القابلة للصدمة تشمل توقف القلب والنشاط الكهربائي اللانبضي.",
+                    pageReference: "الصفحة 13-14"
+                },
+                {
+                    question: "Why is defibrillation considered a critical intervention in cardiac arrest cases?",
+                    options: [
+                        "To regulate HR",
+                        "To decrease the recurrent arrhythmias",
+                        "To improve survival rates",
+                        "To perform CPR",
+                        "To monitor heart rhythm"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "تُعد إزالة الرجفان تدخلاً حاسماً في حالات توقف القلب لأنها تحسن معدلات النجاة. كل دقيقة تمر بين الانهيار وإزالة الرجفان تؤدي إلى زيادة في الوفيات بنسبة 7-10٪. الإزالة المبكرة للرجفان مع الضغطات الصدرية عالية الجودة ضرورية للنتائج المثلى.",
+                    pageReference: "الصفحة 22"
+                },
+                {
+                    question: "Energy level for pediatric defibrillation is:",
+                    options: [
+                        "2 Joules",
+                        "4 Joules",
+                        "6 Joules",
+                        "8 Joules",
+                        "10 Joules"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "مستوى الطاقة المستخدم في إزالة الرجفان للأطفال هو 4 جول/كغم لكل من الصدمة الأولى واللاحقة. يحدث النظم القابل للصدمة في 7-15٪ فقط من حالات توقف القلب لدى الأطفال والمراهقين، وهي نسبة أقل بكثير من توقف القلب لدى البالغين.",
+                    pageReference: "الصفحة 27"
+                },
+                {
+                    question: "Which of the following is NOT a type of defibrillator?",
+                    options: [
+                        "Manual defibrillator",
+                        "AED",
+                        "Infusion pump",
+                        "ICD",
+                        "Implanted defibrillator"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "مضخة التسريب ليست نوعاً من أجهزة إزالة الرجفان. مضخات التسريب تستخدم لإعطاء الأدوية والسوائل، بينما أجهزة إزالة الرجفان تستخدم لإعطاء صدمات كهربائية للقلب لاستعادة النظم الطبيعي.",
+                    pageReference: "الصفحة 4-5"
+                },
+                {
+                    question: "What is the primary purpose of defibrillation?",
+                    options: [
+                        "To diagnose arrhythmias",
+                        "To stimulate the heart to pump faster",
+                        "To monitor heart rhythms continuously",
+                        "To change chaotic electrical activity into an organized rhythm",
+                        "To treat valvular heart disease"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "الهدف الأساسي من إزالة الرجفان هو تحويل النشاط الكهربائي الفوضوي إلى نظم منظم. يرسل إزالة الرجفان صدمة كهربائية عبر القلب، مما يتسبب في انقباض جميع خلايا القلب في وقت واحد، مما يوقف النبض غير الطبيعي ويسمح للقلب باستئناف النشاط الكهربائي الطبيعي.",
+                    pageReference: "الصفحة 2"
+                },
+                {
+                    question: "All of the followings are applicable positions for the defibrillator paddles except:",
+                    options: [
+                        "Biaxillary",
+                        "Left sternal edge and between left clavicle and spine",
+                        "Left and right clavicle",
+                        "Posterior–apical",
+                        "Right anterior superior chest and apex"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "الترقوة اليسرى واليمنى ليسا من الأماكن المقبولة لوضع مجسات جهاز إزالة الرجفان. الأماكن المقبولة تشمل الوضع ثنائي الإبط، الأمامي (الحافة اليسرى للقص): الخلفي (بين الترقوة اليسرى والعمود الفقري)، والخلفي (خلف الترقوة اليمنى): القمي.",
+                    pageReference: "الصفحة 21"
+                },
+                {
+                    question: "What is the primary function of an Implantable Cardiovarter-Defibrillator (ICD)?",
+                    options: [
+                        "To be used during open-heart surgery",
+                        "To provide unsynchronized shocks for any arrhythmia",
+                        "To monitor and automatically correct life-threatening rhythms",
+                        "To serve as a portable alternative to AEDs",
+                        "To replace a damaged heart rhythm"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "الوظيفة الأساسية لجهاز إزالة الرجفان القابل للزرع (ICD) هي مراقبة وتصحيح تلقائي لاضطرابات النظم المهددة للحياة. تراقب هذه الأجهزة باستمرار نظم قلب المريض وتعطي تلقائياً صدمات لاضطرابات النظم المهددة للحياة وفقاً لبرمجة الجهاز.",
+                    pageReference: "الصفحة 10"
+                },
+                {
+                    question: "How do Automated External Defibrillators (AEDs) differ from Manual defibrillators?",
+                    options: [
+                        "AEDs should be used by professionals",
+                        "AEDs require electrical source",
+                        "AEDs analyze heart rhythms",
+                        "AEDs diagnose heart rhythms",
+                        "AEDs require electrical source"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "تختلف أجهزة إزالة الرجفان الخارجية التلقائية (AEDs) عن أجهزة إزالة الرجفان اليدوية في أن لديها معدات يمكنها تحليل نظم القلب. نتيجة لذلك، لا يتطلب تحديد ما إذا كان النظم قابلاً للصدمة استخدام خبير صحي مؤهل.",
+                    pageReference: "الصفحة 7"
+                },
+                {
+                    question: "What is the purpose of a wearable defibrillator?",
+                    options: [
+                        "To inhibit shock function of a pacemaker",
+                        "To deliver sedation to patients",
+                        "To provide immediate biphasic shock in case of VF or VT",
+                        "To restore cardiac and pulmonary function",
+                        "All of above"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "الغرض من جهاز إزالة الرجفان القابل للارتداء هو توفير صدمة ثنائية الطور فورية في حالة الرجفان البطيني أو التسرع البطيني. يراقب الجهاز المريض على مدار 24 ساعة ويمكنه إعطاء صدمة ثنائية الطور فوراً إذا تم تحديد VF أو VT.",
+                    pageReference: "الصفحة 11"
+                },
+                {
+                    question: "What is the most critical factor in successful defibrillation?",
+                    options: [
+                        "The type of defibrillator used",
+                        "The timing of the defibrillation shock",
+                        "The patient's overall health condition",
+                        "The experience of the healthcare provider",
+                        "None of the above"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "العامل الأكثر أهمية لنجاح إزالة الرجفان هو توقيت صدمة إزالة الرجفان. الاحتمالية الناجحة لإزالة الرجفان والنجاة بحالة عصبية سليمة حتى الخروج من المستشفى تعتمد على الوقت، مع زيادة الوفيات بنسبة 7-10٪ لكل دقيقة تمر بين الانهيار وإزالة الرجفان.",
+                    pageReference: "الصفحة 22"
+                },
+                {
+                    question: "Why is it important to minimize interruptions in chest compressions during defibrillation?",
+                    options: [
+                        "To prevent muscle fatigue in the rescuer",
+                        "To improve the chances of successful defibrillation",
+                        "To reduce the risk of cardiac arrest",
+                        "To speed up the CPR protocol",
+                        "To reduce the pain experienced by the patient"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "من المهم تقليل التوقف أثناء الضغطات الصدرية خلال إزالة الرجفان لتحسين فرص نجاح إزالة الرجفان. تؤثر مقاطعات الضغطات الصدرية سلباً على نتيجة محاولة الإنعاش. يوصى الآن بمتابعة الضغطات الصدرية أثناء شحن جهاز إزالة الرجفان.",
+                    pageReference: "الصفحة 25-26"
+                },
+                {
+                    question: "What is the primary purpose of defibrillation?",
+                    options: [
+                        "To diagnose arrhythmias",
+                        "To eliminate the heart to pump faster",
+                        "To change chaotic electrical activity into an organized rhythm",
+                        "To prevent cardiac disease",
+                        "To monitor heart rhythms continuously"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "الهدف الأساسي من إزالة الرجفان هو تحويل النشاط الكهربائي الفوضوي إلى نظم منظم. يتم ذلك عن طريق إرسال صدمة كهربائية عبر القلب تتسبب في انقباض جميع خلايا القلب في وقت واحد، مما يوقف النبض غير الطبيعي ويسمح للقلب باستئناف النشاط الكهربائي الطبيعي.",
+                    pageReference: "الصفحة 2"
+                },
+                {
+                    question: "What type of defibrillator needs surgery to be inserted?",
+                    options: [
+                        "Wearable Cardioventer-Defibrillator (WCD)",
+                        "Manual Defibrillator",
+                        "Implantable Cardiovetter-Defibrillator (ICD)",
+                        "Automated External Defibrillator (AED)",
+                        "External Biphasic Defibrillator"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "جهاز إزالة الرجفان القابل للزرع (ICD) هو النوع الذي يحتاج إلى جراحة لزرعه. يتم زرع هذه الأجهزة جراحياً داخل الجسم وتستخدم للإدارة طويلة الأمد لاضطرابات النظم القلبية المهددة للحياة.",
+                    pageReference: "الصفحة 4"
+                },
+                {
+                    question: "What is the purpose of a wearable defibrillator?",
+                    options: [
+                        "To inhibit shock function of a pacemaker",
+                        "To deliver sedation to patients",
+                        "To provide immediate biphasic shock in case of VF or VT",
+                        "To restore cardiac and pulmonary functions",
+                        "All of above"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "الغرض من جهاز إزالة الرجفان القابل للارتداء هو توفير صدمة ثنائية الطور فورية في حالة الرجفان البطيني أو التسرع البطيني. يراقب الجهاز المريض على مدار 24 ساعة ويمكنه إعطاء صدمة ثنائية الطور فوراً إذا تم تحديد VF أو VT. يجب على المرضى الذين ليسوا مرشحين فوريين لأجهزة ICD استخدام هذا الجهاز.",
+                    pageReference: "الصفحة 11"
+                },
+                {
+                    question: "Complications of Defibrillation including all of this except:",
+                    options: [
+                        "Hypertension",
+                        "Myocardial necrosis",
+                        "Ventricular fibrillation",
+                        "Pulseless ventricular tachycardia",
+                        "Burns on the skin"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "تشمل مضاعفات إزالة الرجفان حروق الجلد، نخر عضلة القلب، الرجفان البطيني، والتسرع البطيني عديم النبض. ارتفاع ضغط الدم ليس من المضاعفات الشائعة لإزالة الرجفان. تفوق فوائد إزالة الرجفان المنقذة للحياة المخاطر بشكل كبير.",
+                    pageReference: "الصفحة 18"
+                },
+                {
+                    question: "How do Automated External Defibrillators (AEDs) differ from Manual Defibrillators?",
+                    options: [
+                        "AEDs require a healthcare professional",
+                        "AEDs are used mainly in hospitals",
+                        "AEDs have variable voltages",
+                        "AEDs identify the shockable rhythms",
+                        "AEDs require electrical source"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "تختلف أجهزة إزالة الرجفان الخارجية التلقائية (AEDs) عن الأجهزة اليدوية في أن لديها معدات يمكنها تحديد النظم القابلة للصدمة. نتيجة لذلك، لا يتطلب تحديد ما إذا كان النظم قابلاً للصدمة استخدام خبير صحي مؤهل.",
+                    pageReference: "الصفحة 7"
+                },
+                {
+                    question: "What is a significant advantage of Automated External Defibrillators (AEDs)?",
+                    options: [
+                        "They allow voltage adjustment during operation.",
+                        "They are designed to be used by untrained individuals in emergencies.",
+                        "They can be used for internal defibrillation during surgery.",
+                        "They enhance CPR effectiveness without pauses.",
+                        "They are limited to in-hospital use only."
+                    ],
+                    correctAnswer: 1,
+                    explanation: "الميزة المهمة لأجهزة إزالة الرجفان الخارجية التلقائية (AEDs) هي أنها صُممت ليستخدمها أشخاص غير مدربين في حالات الطوارئ. تم تحسين النتائج للتوقف القلبي المفاجئ خارج المستشفى من خلال جعل هذه الوحدات متاحة على نطاق واسع.",
+                    pageReference: "الصفحة 7"
+                },
+                {
+                    question: "Defibrillation is most effective for:",
+                    options: [
+                        "Atrial flutter",
+                        "Pulseless electrical activity",
+                        "Ventricular fibrillation",
+                        "Atrial fibrillation",
+                        "Complete heart block"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "تكون إزالة الرجفان أكثر فعالية في الرجفان البطيني. الرجفان البطيني هو حالة تنبض فيها الحجرات السفلى من قلبك، أو البطينين، بسرعة كبيرة وغير منتظمة لدرجة أنها ترتجف أو تهتز. يضخ قلبك القليل جداً من الدم أو لا يضخ أي دم إلى دماغك وجسمك نتيجة لذلك.",
+                    pageReference: "الصفحة 3"
+                },
+                {
+                    question: "Which statement is true about Manual Defibrillators?",
+                    options: [
+                        "They are fully automatic",
+                        "They are primarily used in public places for emergencies",
+                        "They require a healthcare professional to assess heart rhythms and deliver shocks",
+                        "They are always used with CPR devices",
+                        "They are wearable and monitor the heart continuously"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "العبارة الصحيحة عن أجهزة إزالة الرجفان اليدوية هي أنها تتطلب متخصصاً في الرعاية الصحية لتقييم نظم القلب وإعطاء الصدمات. تتطلب هذه الأجهزة مهارة من متخصصي الرعاية الصحية ويتم استخدامها مع جهاز تخطيط القلب، الذي قد يكون منفصلاً أو مدمجاً.",
+                    pageReference: "الصفحة 5"
+                },
+                {
+                    question: "Defibrillation is contraindicated in:",
+                    options: [
+                        "Ventricular fibrillation",
+                        "Pulseless VT",
+                        "Asystole",
+                        "Torsade's de pointes",
+                        "SVT"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "يمنع استخدام إزالة الرجفان في توقف القلب (asystole). لا يوصى باستخدام إزالة الرجفان إذا توقف القلب تماماً، كما في حالة توقف القلب أو النشاط الكهربائي اللانبضي (PEA). إزالة الرجفان تكون فعالة فقط في النظم القابلة للصدمة مثل الرجفان البطيني والتسرع البطيني عديم النبض.",
+                    pageReference: "الصفحة 13"
+                },
+                {
+                    question: "What action can emergency medical personnel take if an ICD fires incorrectly?",
+                    options: [
+                        "Replace the ICD immediately",
+                        "Deactivate the ICD permanently",
+                        "Use a ring magnet to inhibit its shock function temporarily",
+                        "Reprogram the ICD on-site",
+                        "Perform immediate open-heart surgery"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "يمكن لطاقم الطوارئ الطبية استخدام مغناطيس حلقي وضعه فوق الجهاز، مما يعطل بشكل أساسي وظيفة صدمة الجهاز مع الاستمرار في السماح لجهاز تنظيم ضربات القلب بالعمل (إذا كان الجهاز مجهزاً بذلك). إذا صدم الجهاز بشكل متكرر ولكن بشكل مناسب، قد يقدم عمال خدمات الطوارئ الطبية التهدئة.",
+                    pageReference: "الصفحة 11"
+                }
+            ];
+
+            // متغيرات حالة الاختبار
+            let currentQuestionIndex = 0;
+            let userAnswers = Array(questions.length).fill(null);
+            
+            // مفتاح التمييز للاختبارات الجديدة
+            const NEW_TEST_KEY = 'defibrillation_new_questions';
+            let testHistory = JSON.parse(localStorage.getItem('testHistory')) || [];
+            let testInProgress = localStorage.getItem('testInProgress') === 'true';
+            let currentTestStartTime = localStorage.getItem('currentTestStartTime');
+
+            // تصفية الاختبارات القديمة والاحتفاظ بالجديدة فقط
+            function filterNewTests() {
+                return testHistory.filter(test => test.testKey === NEW_TEST_KEY);
+            }
+
+            // تهيئة الاختبار
+            function initQuiz() {
+                // إذا كان هناك اختبار قيد التقدم، استعادة الحالة
+                if (testInProgress && currentTestStartTime) {
+                    const savedAnswers = localStorage.getItem('userAnswers');
+                    if (savedAnswers) {
+                        userAnswers = JSON.parse(savedAnswers);
+                    }
+                    
+                    const savedIndex = localStorage.getItem('currentQuestionIndex');
+                    if (savedIndex) {
+                        currentQuestionIndex = parseInt(savedIndex);
+                    }
+                    
+                    showQuestion();
+                } else {
+                    // بدء اختبار جديد
+                    startNewTest();
+                }
+                
+                // عرض سجل الاختبارات الجديدة فقط
+                displayTestHistory();
+            }
+
+            // بدء اختبار جديد
+            function startNewTest() {
+                currentQuestionIndex = 0;
+                userAnswers = Array(questions.length).fill(null);
+                testInProgress = true;
+                currentTestStartTime = new Date().toISOString();
+                
+                // حفظ حالة الاختبار
+                localStorage.setItem('testInProgress', 'true');
+                localStorage.setItem('currentTestStartTime', currentTestStartTime);
+                localStorage.setItem('userAnswers', JSON.stringify(userAnswers));
+                localStorage.setItem('currentQuestionIndex', currentQuestionIndex.toString());
+                
+                showQuestion();
+            }
+
+            // عرض السؤال الحالي
+            function showQuestion() {
+                const quizSection = document.getElementById('quiz-section');
+                const question = questions[currentQuestionIndex];
+                
+                // إنشاء تقدم الاختبار
+                const progressPercentage = ((currentQuestionIndex) / questions.length) * 100;
+                
+                quizSection.innerHTML = `
+                    <div class="quiz-header">
+                        <div class="question-number">سؤال ${currentQuestionIndex + 1} من ${questions.length}</div>
+                        <div class="quiz-timer" id="quiz-timer">الوقت: 00:00</div>
+                    </div>
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar" style="width: ${progressPercentage}%"></div>
+                    </div>
+                    <div class="question-container">
+                        <div class="question-header">
+                            <div class="question-text">${question.question}</div>
+                            <div class="help-icon" title="اضغط للشرح">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                        </div>
+                        <div class="explanation" id="explanation">
+                            ${question.explanation}
+                            <div class="page-reference">${question.pageReference}</div>
+                        </div>
+                        <div class="options-container" id="options-container">
+                            ${question.options.map((option, index) => `
+                                <div class="option ${userAnswers[currentQuestionIndex] === index ? 'selected' : ''}" data-index="${index}">
+                                    ${String.fromCharCode(97 + index)}) ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="quiz-actions">
+                        <button class="btn btn-outline" id="prev-btn" ${currentQuestionIndex === 0 ? 'disabled' : ''}>
+                            <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                            السابق
+                        </button>
+                        <button class="btn btn-primary" id="next-btn">
+                            ${currentQuestionIndex === questions.length - 1 ? 'إنهاء الاختبار' : 'التالي'}
+                            <i class="fas fa-arrow-left" style="margin-right: 8px;"></i>
+                        </button>
+                    </div>
+                `;
+                
+                // إضافة أحداث النقر للخيارات
+                document.querySelectorAll('.option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        const selectedIndex = parseInt(this.getAttribute('data-index'));
+                        userAnswers[currentQuestionIndex] = selectedIndex;
+                        
+                        // تحديث التحديد البصري
+                        document.querySelectorAll('.option').forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                        this.classList.add('selected');
+                        
+                        // حفظ الإجابة
+                        localStorage.setItem('userAnswers', JSON.stringify(userAnswers));
+                    });
+                });
+                
+                // إضافة حدث النقر لأيقونة الشرح
+                document.querySelector('.help-icon').addEventListener('click', function() {
+                    const explanation = document.getElementById('explanation');
+                    explanation.classList.toggle('show');
+                });
+                
+                // إضافة أحداث النقر للأزرار
+                document.getElementById('prev-btn').addEventListener('click', goToPreviousQuestion);
+                document.getElementById('next-btn').addEventListener('click', goToNextQuestion);
+                
+                // بدء المؤقت
+                startTimer();
+            }
+
+            // الانتقال إلى السؤال السابق
+            function goToPreviousQuestion() {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    localStorage.setItem('currentQuestionIndex', currentQuestionIndex.toString());
+                    showQuestion();
+                }
+            }
+
+            // الانتقال إلى السؤال التالي أو إنهاء الاختبار
+            function goToNextQuestion() {
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    localStorage.setItem('currentQuestionIndex', currentQuestionIndex.toString());
+                    showQuestion();
+                } else {
+                    finishTest();
+                }
+            }
+
+            // إنهاء الاختبار وعرض النتائج
+            function finishTest() {
+                testInProgress = false;
+                localStorage.setItem('testInProgress', 'false');
+                
+                // حساب النتيجة
+                let score = 0;
+                questions.forEach((question, index) => {
+                    if (userAnswers[index] === question.correctAnswer) {
+                        score++;
+                    }
+                });
+                
+                const percentage = (score / questions.length) * 100;
+                
+                // حفظ النتيجة في السجل مع مفتاح التمييز
+                const testResult = {
+                    date: new Date().toLocaleDateString('en-US'),
+                    score: score,
+                    total: questions.length,
+                    percentage: percentage.toFixed(1),
+                    testKey: NEW_TEST_KEY // إضافة مفتاح التمييز للاختبارات الجديدة
+                };
+                
+                testHistory.unshift(testResult);
+                localStorage.setItem('testHistory', JSON.stringify(testHistory));
+                
+                // عرض النتائج
+                showResults(score, percentage);
+            }
+
+            // عرض نتائج الاختبار
+            function showResults(score, percentage) {
+                const quizSection = document.getElementById('quiz-section');
+                
+                let message = "";
+                if (percentage >= 90) {
+                    message = "ممتاز! أداء رائع.";
+                } else if (percentage >= 80) {
+                    message = "جيد جداً! أداء متميز.";
+                } else if (percentage >= 70) {
+                    message = "جيد! يمكنك التحسين أكثر.";
+                } else if (percentage >= 60) {
+                    message = "مقبول! تحتاج للمزيد من الدراسة.";
+                } else {
+                    message = "ضعيف! يجب عليك مراجعة المواد الدراسية.";
+                }
+                
+                // إنشاء عرض تفصيلي للنتائج
+                let detailedResults = '';
+                questions.forEach((question, index) => {
+                    const userAnswer = userAnswers[index];
+                    const isCorrect = userAnswer === question.correctAnswer;
+                    const userAnswerText = userAnswer !== null ? question.options[userAnswer] : "لم يتم الإجابة";
+                    const correctAnswerText = question.options[question.correctAnswer];
+                    
+                    detailedResults += `
+                        <div class="question-review ${isCorrect ? 'correct' : 'incorrect'}">
+                            <div class="review-question">${index + 1}. ${question.question}</div>
+                            <div class="review-answer user-answer">
+                                <span class="answer-status ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? '✓' : '✗'}</span>
+                                <strong>إجابتك:</strong> ${userAnswerText}
+                            </div>
+                            ${!isCorrect ? `
+                                <div class="review-answer correct-answer">
+                                    <span class="answer-status correct">✓</span>
+                                    <strong>الإجابة الصحيحة:</strong> ${correctAnswerText}
+                                </div>
+                            ` : ''}
+                            <div class="page-reference">${question.pageReference}</div>
+                        </div>
+                    `;
+                });
+                
+                quizSection.innerHTML = `
+                    <div class="result-container">
+                        <h2>نتيجة الاختبار</h2>
+                        <div class="result-score">${score}/${questions.length}</div>
+                        <div class="result-score">${percentage.toFixed(1)}%</div>
+                        <div class="result-message">${message}</div>
+                        <div class="result-actions">
+                            <button class="btn btn-primary" id="restart-btn">
+                                <i class="fas fa-redo" style="margin-left: 8px;"></i>
+                                إعادة الاختبار
+                            </button>
+                            <button class="btn btn-outline" id="share-btn">
+                                <i class="fab fa-telegram" style="margin-left: 8px;"></i>
+                                مشاركة النتيجة
+                            </button>
+                        </div>
+                        <div class="detailed-results">
+                            <h3>التفاصيل الكاملة للإجابات</h3>
+                            ${detailedResults}
+                        </div>
+                    </div>
+                `;
+                
+                // إضافة أحداث النقر للأزرار
+                document.getElementById('restart-btn').addEventListener('click', startNewTest);
+                document.getElementById('share-btn').addEventListener('click', shareResult);
+                
+                // تحديث سجل الاختبارات
+                displayTestHistory();
+            }
+
+            // مشاركة النتيجة على Telegram
+            function shareResult() {
+                const score = userAnswers.filter((answer, index) => 
+                    answer === questions[index].correctAnswer
+                ).length;
+                
+                const percentage = (score / questions.length) * 100;
+                
+                const shareText = `حصلت على ${score}/${questions.length} (${percentage.toFixed(1)}%) في اختبار العناية المركزة الوزاري!\n\nموقع موسوعة التخدير:\nhttps://mohamed58902.github.io/Encyclopedia-of-Anesthesia/`;
+                const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent('https://mohamed58902.github.io/Encyclopedia-of-Anesthesia/')}&text=${encodeURIComponent(shareText)}`;
+                
+                window.open(telegramUrl, '_blank');
+            }
+
+            // بدء المؤقت
+            function startTimer() {
+                const timerElement = document.getElementById('quiz-timer');
+                let startTime = currentTestStartTime ? new Date(currentTestStartTime) : new Date();
+                
+                function updateTimer() {
+                    const currentTime = new Date();
+                    const elapsedTime = Math.floor((currentTime - startTime) / 1000);
+                    const minutes = Math.floor(elapsedTime / 60);
+                    const seconds = elapsedTime % 60;
+                    
+                    timerElement.textContent = `الوقت: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+                
+                updateTimer();
+                const timerInterval = setInterval(updateTimer, 1000);
+                
+                // تنظيف المؤقت عند إنهاء الاختبار
+                if (!testInProgress) {
+                    clearInterval(timerInterval);
+                }
+            }
+
+            // عرض سجل الاختبارات (الجديدة فقط)
+            function displayTestHistory() {
+                const historyList = document.getElementById('history-list');
+                const newTests = filterNewTests();
+                
+                if (newTests.length === 0) {
+                    historyList.innerHTML = '<p style="text-align: center; color: var(--text-color); opacity: 0.7;">لا توجد اختبارات سابقة</p>';
+                    return;
+                }
+                
+                historyList.innerHTML = newTests.map(test => `
+                    <div class="history-item">
+                        <span class="history-date">${test.date}</span>
+                        <span class="history-score">${test.score}/${test.total} (${test.percentage}%)</span>
+                    </div>
+                `).join('');
+            }
+
+            // تحميل الأسئلة كملف PDF - فتح الرابط المطلوب
+            document.getElementById('downloadPdf').addEventListener('click', function() {
+                window.open('https://drive.google.com/file/d/1mM6S90n2I6V0qXlcc3tLO9sB35FQ3cqy/view?usp=sharing', '_blank');
+            });
+
+            // تهيئة الاختبار عند تحميل الصفحة
+            initQuiz();
+        });
+    </script>
+</body>
+</html>
